@@ -78,16 +78,6 @@ In `server/routes/users.js`:
 
 Both conditions must be true: they offer something I want AND want something I offer.
 
-## Viva questions
-1. **Why two tokens?** The access token is short lived (15 minutes), limiting damage if stolen. The refresh token (7 days) gets a new one without logging in again.
-2. **What is refresh token rotation?** Each refresh token works once. The server stores only the hash of the current one.
-3. **Why SHA-256 for refresh tokens but bcrypt for passwords?** bcrypt is deliberately slow and salted, which suits guessable passwords, but it reads only 72 bytes. A JWT is longer and already random.
-4. **401 vs 403?** 401 means not authenticated. 403 means authenticated but not allowed.
-5. **How does RBAC work?** `requireAuth` sets `req.user`, then `requireRole('admin')` checks the role.
-6. **Why Context API?** Any component can read the logged in user without passing props down.
-7. **What does populate do?** Replaces stored ObjectIds with the referenced documents.
-8. **What does `$in` do?** Matches if the field contains any value from the given list.
-
 ## Known limitations
 - The refresh token is kept in localStorage, so an XSS bug could expose it. An httpOnly cookie is safer in production.
 - One active session per account: logging in on another device ends the earlier session after its access token expires.
